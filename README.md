@@ -2,7 +2,7 @@
 
 **who's sus** is a multiplayer social deduction and imposter-guessing game built with **Flutter**. It features Arabic and English localization, word decks paired with custom artwork and JSON animations, and interactive gameplay screens including role reveals, timed discussions, and voting rounds.
 
-![](assets/images/Hero page.png)
+![Cover](assets/images/Hero page.png)
 
 > **Work in Progress:** The category selection setting is not implemented yet.
 
