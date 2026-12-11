@@ -1,20 +1,20 @@
-# 🕵️ who's sus
+# 🕵️ Who's Sus?
 
-**who's sus** is a multiplayer social deduction and imposter-guessing game built with **Flutter**. It features Arabic and English localization, word decks paired with custom artwork and JSON animations, and interactive gameplay screens including role reveals, timed discussions, and voting rounds.
+**Who's Sus?** is a multiplayer social deduction and imposter-guessing game built with **Flutter**. It features Arabic and English localization, customizable word categories, word decks paired with custom artwork and JSON animations, and interactive gameplay screens including role reveals, timed discussions, and voting rounds.
 
-![Cover](assets/images/Hero page.png)
-
-> **Work in Progress:** The category selection setting is not implemented yet.
+![Cover](assets/images/Hero%20page.png)
 
 ## ✨ Features
 
-* **Bilingual Support:** Full localization in English (`app_en.arb`) and Arabic (`app_ar.arb`) with dynamic locale switching.
+- **Bilingual Support:** Full localization in English (`app_en.arb`) and Arabic (`app_ar.arb`) with dynamic locale switching.
 
-* **Complete Game Flow:** Dedicated screens for Game Setup, Player Management, Card Flip/Role Reveal, Timed Discussion, Voting, and How to Play.
+- **Complete Game Flow:** Dedicated screens for Game Setup, Player Management, Card Flip/Role Reveal, Timed Discussion, Voting, and How to Play.
 
-* **Word Decks & Assets:** Built-in word datasets (`game_words.dart`) paired with custom word illustrations (`assets/images/words/`) *(category selection setting is not implemented yet)*.
+- **Category Selection:** Players can choose their preferred word categories before starting a game, allowing for a more customizable gameplay experience.
 
-* **Custom Interactive UI:** Includes a circular countdown timer (`circular_timer.dart`), scratch-to-reveal word cards (`scratch_word_card.dart`), custom game buttons, and JSON animations (`assets/json/`).
+- **Word Decks & Assets:** Built-in word datasets (`game_words.dart`) paired with custom word illustrations (`assets/images/words/`).
+
+- **Custom Interactive UI:** Includes a circular countdown timer (`circular_timer.dart`), scratch-to-reveal word cards (`scratch_word_card.dart`), custom game buttons, and JSON animations (`assets/json/`).
 
 ## 📁 Project Structure
 
@@ -29,9 +29,9 @@ who's-sus/
 │   ├── models/          # Data models (GamePlayer, GameRound, SecretWord, etc.)
 │   ├── providers/       # State management (LocaleProvider)
 │   ├── router/          # App navigation and routing
-│   ├── screens/         # Main UI screens (Home, Setup, Players, Card Flip, Talking, Voting)
+│   ├── screens/         # Main UI screens
 │   ├── utils/           # Constants and color palettes
-│   └── widgets/         # Reusable custom widgets (CircularTimer, ScratchWordCard, etc.)
+│   └── widgets/         # Reusable custom widgets
 └── pubspec.yaml         # Project dependencies and asset declarations
 ```
 
@@ -39,9 +39,8 @@ who's-sus/
 
 ### Prerequisites
 
-* [Flutter SDK](https://docs.flutter.dev/get-started/install) installed on your machine.
-
-* An Android/iOS emulator, connected device, or desktop target configured.
+- [Flutter SDK](https://docs.flutter.dev/get-started/install) installed on your machine.
+- An Android/iOS emulator, connected device, or desktop target configured.
 
 ### Installation & Run
 
@@ -66,8 +65,6 @@ who's-sus/
 
 ## 📝 Notes for Contributors
 
-* Run `flutter clean` before committing if build artifacts appear, and ensure `.gitignore` excludes `build/`, `.dart_tool/`, and temporary `.log` files.
-
-* **Current Limitation:** The category selection setting has not been implemented yet; rounds currently draw from the available word list.
-
-* To add new words or categories, update `lib/data/game_words.dart` along with their corresponding localized strings in `lib/l10n/` and images in `assets/images/words/`.
+- Run `flutter clean` before committing if build artifacts appear, and ensure `.gitignore` excludes `build/`, `.dart_tool/`, and temporary `.log` files.
+- To add new words or categories, update `lib/data/game_words.dart` along with their corresponding localized strings in `lib/l10n/` and images in `assets/images/words/`.
+- Make sure new categories are properly integrated into the category selection flow.
