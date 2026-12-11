@@ -33,6 +33,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get gotIt => 'Got it!';
 
   @override
+  String get confirm => 'Confirm';
+
+  @override
   String get players => 'Players';
 
   @override

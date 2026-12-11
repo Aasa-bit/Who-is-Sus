@@ -7,13 +7,17 @@ import 'package:potato/widgets/game_button.dart';
 import 'package:potato/widgets/settings_navigation_tile.dart';
 import 'package:potato/widgets/stepper_tile.dart';
 
-import '../data/game_words.dart';
+import '../data/game_categories.dart';
+import '../models/secret_word.dart';
+import '../models/word_category.dart';
 import '../models/game_round.dart';
 import '../utils/game_colors.dart';
 import '../widgets/language_btn.dart';
 
 class SetupGameScreen extends StatefulWidget {
-  const SetupGameScreen({super.key});
+  final List<GamePlayer>? initialPlayers;
+
+  const SetupGameScreen({super.key, this.initialPlayers});
 
   @override
   State<SetupGameScreen> createState() => _SetupGameScreenState();
@@ -23,11 +27,13 @@ class _SetupGameScreenState extends State<SetupGameScreen> {
   // int impostersCount = 1;
   int roundMinutes = 3;
   // int playersCount = 3;
-  List<GamePlayer> players = [
-    const GamePlayer(id: '1', name: 'player 1'),
-    const GamePlayer(id: '2', name: 'player 2'),
-    const GamePlayer(id: '3', name: 'player 3'),
-  ];
+  late List<GamePlayer> players =
+      widget.initialPlayers ??
+      [
+        const GamePlayer(id: '1', name: 'player 1'),
+        const GamePlayer(id: '2', name: 'player 2'),
+        const GamePlayer(id: '3', name: 'player 3'),
+      ];
   Future<void> openPlayersScreen() async {
     final result = await context.push<List<GamePlayer>>(
       '/players',
@@ -44,6 +50,141 @@ class _SetupGameScreenState extends State<SetupGameScreen> {
       // }
     });
   }
+
+  void openCategoriesDialog() {
+    final l10n = AppLocalizations.of(context)!;
+    final tempSelected = Set<String>.from(selectedCategoryIds);
+
+    showDialog(
+      context: context,
+      builder: (dialogContext) {
+        return StatefulBuilder(
+          builder: (context, setDialogState) {
+            return AlertDialog(
+              backgroundColor: GameColors.background,
+              surfaceTintColor: Colors.transparent,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(24),
+                side: BorderSide(
+                  color: GameColors.primary.withOpacity(0.5),
+                  width: 2,
+                ),
+              ),
+
+              title: Text(
+                l10n.categories,
+                textAlign: TextAlign.center,
+                style: GoogleFonts.lalezar(
+                  color: GameColors.textPrimary,
+                  fontSize: 25,
+                ),
+              ),
+
+              content: SingleChildScrollView(
+                child: Wrap(
+                  alignment: WrapAlignment.center,
+                  spacing: 10,
+                  runSpacing: 12,
+                  children: categories.map((category) {
+                    final isSelected = tempSelected.contains(category.id);
+
+                    return FilterChip(
+                      label: Text(
+                        category.label(l10n),
+                        style: GoogleFonts.poppins(
+                          color: isSelected
+                              ? GameColors.background
+                              : GameColors.textPrimary,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      selected: isSelected,
+                      showCheckmark: false,
+                      backgroundColor: GameColors.primaryDark,
+                      selectedColor: GameColors.primary,
+                      side: BorderSide(
+                        color: isSelected
+                            ? GameColors.primary
+                            : GameColors.textPrimary.withOpacity(0.2),
+                        width: 1.5,
+                      ),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(14),
+                      ),
+                      onSelected: (selected) {
+                        setDialogState(() {
+                          if (selected) {
+                            tempSelected.add(category.id);
+                          } else {
+                            tempSelected.remove(category.id);
+                          }
+                        });
+                      },
+                    );
+                  }).toList(),
+                ),
+              ),
+
+              actionsAlignment: MainAxisAlignment.spaceEvenly,
+              actionsPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+
+              actions: [
+                TextButton(
+                  onPressed: () => Navigator.pop(dialogContext),
+                  child: Text(
+                    l10n.cancelButton,
+                    style: GoogleFonts.poppins(
+                      color: GameColors.textPrimary.withOpacity(0.7),
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ),
+
+                ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: GameColors.primary,
+                    foregroundColor: GameColors.background,
+                    disabledBackgroundColor: GameColors.primary.withOpacity(
+                      0.3,
+                    ),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 22,
+                      vertical: 12,
+                    ),
+                    elevation: 0,
+                  ),
+                  onPressed: tempSelected.isEmpty
+                      ? null
+                      : () {
+                          setState(() {
+                            selectedCategoryIds = Set<String>.from(
+                              tempSelected,
+                            );
+                          });
+                          Navigator.pop(dialogContext);
+                        },
+                  child: Text(
+                    l10n.confirm,
+                    style: GoogleFonts.lalezar(fontSize: 18),
+                  ),
+                ),
+                // GameButton(label:  l10n.confirm, onPressed: (){})
+              ],
+            );
+          },
+        );
+      },
+    );
+  }
+
+  late final List<WordCategory> categories = getGameCategories();
+
+  late Set<String> selectedCategoryIds = categories
+      .map((category) => category.id)
+      .toSet();
 
   // void changeImpostersCount(int change) {
   //   final nextValue = impostersCount + change;
@@ -65,6 +206,13 @@ class _SetupGameScreenState extends State<SetupGameScreen> {
     setState(() {
       roundMinutes = nextValue;
     });
+  }
+
+  List<SecretWord> getSelectedWords() {
+    return categories
+        .where((category) => selectedCategoryIds.contains(category.id))
+        .expand((category) => category.words)
+        .toList();
   }
 
   @override
@@ -180,7 +328,7 @@ class _SetupGameScreenState extends State<SetupGameScreen> {
                           SettingsNavigationTile(
                             title: l10n.categories,
                             icon: Icons.category,
-                            onTap: () {},
+                            onTap: openCategoriesDialog,
                           ),
                           const SizedBox(height: 16),
                           StepperTile(
@@ -220,11 +368,15 @@ class _SetupGameScreenState extends State<SetupGameScreen> {
               label: l10n.startGame,
               enabled: true,
               onPressed: () {
-                final l10n = AppLocalizations.of(context)!;
+                if (selectedCategoryIds.isEmpty || players.length < 3) return;
+
+                final selectedWords = getSelectedWords();
+
+                if (selectedWords.isEmpty) return;
 
                 final round = GameRound.create(
                   players: players,
-                  words: getGameWords(l10n),
+                  words: selectedWords,
                   roundMinutes: roundMinutes,
                 );
 

@@ -33,6 +33,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get gotIt => 'فهمت!';
 
   @override
+  String get confirm => 'تأكيد';
+
+  @override
   String get players => 'اللاعبون';
 
   @override

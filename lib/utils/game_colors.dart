@@ -45,7 +45,7 @@ abstract final class GameColors {
 
   static const textSecondary = Color(0xFF8B8B8B);
 
-  static const textDark = Color(0xFF1D1B20);
+  static const textDark = Color.fromARGB(255, 33, 32, 36);
 
   // ─────────────────────────────
   // Basic

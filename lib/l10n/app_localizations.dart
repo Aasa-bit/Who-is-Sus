@@ -146,6 +146,12 @@ abstract class AppLocalizations {
   /// **'Got it!'**
   String get gotIt;
 
+  /// No description provided for @confirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get confirm;
+
   /// No description provided for @players.
   ///
   /// In en, this message translates to:

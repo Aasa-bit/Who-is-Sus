@@ -6,12 +6,15 @@ import '../models/game_player.dart';
 import '../models/game_round.dart';
 import '../screens/talking_screen.dart';
 import '../screens/how_to_play_screen.dart';
-
 import '../screens/setup_game_screen.dart';
 
 final GoRouter router = GoRouter(
   routes: [
-    GoRoute(path: '/', builder: (context, state) => const SetupGameScreen()),
+    GoRoute(
+      path: '/',
+      builder: (context, state) =>
+          SetupGameScreen(initialPlayers: state.extra as List<GamePlayer>?),
+    ),
     GoRoute(
       path: '/how-to-play',
       builder: (context, state) {

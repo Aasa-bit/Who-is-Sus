@@ -64,7 +64,7 @@ class _TalkingScreenState extends State<TalkingScreen> {
               child: Center(
                 child: Container(
                   width: double.infinity,
-                  height: 230,
+                  height: 250,
                   margin: EdgeInsets.symmetric(horizontal: 24),
                   padding: const EdgeInsets.all(36),
                   decoration: BoxDecoration(

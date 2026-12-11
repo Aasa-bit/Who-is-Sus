@@ -180,8 +180,9 @@ class _VotingScreenState extends State<VotingScreen> {
                 enabled: revealed || selectedPlayer != null,
                 onPressed: revealed
                     ? () {
-                        restart();
-                        context.go('/');
+                        // restart();
+                        // context.go('/');
+                        context.go('/', extra: players);
                       }
                     : submitVote,
               ),
@@ -274,10 +275,11 @@ class _VotingScreenState extends State<VotingScreen> {
         child: Text(
           players[playerIndex].name,
           textAlign: TextAlign.center,
-          style: GoogleFonts.kronaOne(
-            fontSize: 14,
-            fontWeight: FontWeight.w800,
-            color: GameColors.secondaryDark,
+          style: GoogleFonts.lalezar(
+            fontSize: 20,
+            letterSpacing: 1.7,
+            fontWeight: FontWeight.w600,
+            color: GameColors.textDark,
           ),
         ),
       ),
